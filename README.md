@@ -36,8 +36,8 @@ This repository contains:
 ## Installation
 
 ```bash
-git clone https://github.com/YLXS19/Self-Supervised-Pretraining-for-Temporal-Graphs-via-Causal-Anonymous-Walks.git
-cd Self-Supervised-Pretraining-for-Temporal-Graphs-via-Causal-Anonymous-Walks
+git clone https://github.com/YLXS19/CAW-CL.git
+cd CAW-CL
 conda create -n cawcl python=3.12 -y
 conda activate cawcl
 # Install PyTorch for your CUDA version first, see https://pytorch.org/get-started/locally/
