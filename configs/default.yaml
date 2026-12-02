@@ -1,0 +1,65 @@
+# Default configuration (values from the paper; dataset configs override `dataset` and `alpha`).
+
+dataset: null
+data_dir: data/processed      # ml_<dataset>.csv / ml_<dataset>.npy in TGN format
+
+sampler:
+  num_walks: 32               # K walks per view
+  walk_len: 4                 # L node positions (3 interaction steps)
+  num_neighbors: 16           # N first-order neighbours (CAW-CL-Context)
+  alpha: null                 # recency bias of Eq. 3
+
+model:
+  hidden_dim: 128             # token = 48 anon + 32 edge + 32 time + 8 pos + 8 dir
+  dropout: 0.1
+
+pretrain:
+  epochs: 240
+  batch_size: 1024
+  lr: 6.0e-4                  # peak lr of OneCycle (cosine)
+  weight_decay: 1.0e-4
+  grad_clip: 1.5
+  temperature: 0.2
+  lambda_cov: 4.0e-4
+  save_every: 10
+
+split:
+  val_quantile: 0.70
+  test_quantile: 0.85
+  new_node_ratio: 0.10        # held-out nodes for inductive link prediction
+  seed: 2020
+
+lp_head:
+  lr: 1.0e-4
+  batch_size: 200
+  max_epochs: 400
+  patience: 10
+
+nc_head:
+  lr: 3.0e-4
+  batch_size: 100
+  max_epochs: 400
+  patience: 10
+  dropout: 0.1
+
+eval:
+  runs: 10
+  batch_events: 200           # events per extraction batch
+  seed: 12345                 # walk sampling during extraction
+  val_neg_seed: 0
+  test_neg_seed: 2
+  train_neg_seed: 1000        # head run r uses train_neg_seed + r
+
+e2e:                          # CAW-E2E
+  lp:
+    lr: 5.0e-4
+    batch_size: 1024
+    max_epochs: 100
+    patience: 100
+    grad_clip: 1.5
+  nc:
+    lr: 1.0e-4
+    batch_size: 512
+    max_epochs: 100
+    patience: 100
+    grad_clip: 1.5

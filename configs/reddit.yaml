@@ -1,0 +1,6 @@
+_base_: default.yaml
+
+dataset: reddit
+
+sampler:
+  alpha: 1.0e-5   # Appendix A.1; timestamps kept in their original scale (seconds)

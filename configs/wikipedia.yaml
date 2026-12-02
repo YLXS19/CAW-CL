@@ -1,0 +1,6 @@
+_base_: default.yaml
+
+dataset: wikipedia
+
+sampler:
+  alpha: 2.0e-6   # Appendix A.1; timestamps kept in their original scale (seconds)

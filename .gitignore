@@ -1,0 +1,19 @@
+# Data, training runs, caches and checkpoints
+data/
+runs/
+cache/
+*.pt
+*.pth
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
