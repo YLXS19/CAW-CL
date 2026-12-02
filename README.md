@@ -1,4 +1,4 @@
-# CAW-CL: Self-Supervised Pretraining for Temporal Graphs via Causal Anonymous Walks
+# CAW-CL: Self-Supervised Pretraining for Event-Driven Temporal Graphs via Causal Anonymous Walks
 
 Official PyTorch implementation of **CAW-CL**, presented at the
 *NeurIPS 2026 Workshop on Foundation Models for Temporal Systems: From Forecasting to World Modeling (FMTS)*.
@@ -194,7 +194,7 @@ script on a small synthetic dataset on CPU in under a minute.
 
 ```bibtex
 @inproceedings{wang2026cawcl,
-  title     = {Self-Supervised Pretraining for Temporal Graphs via Causal Anonymous Walks},
+  title     = {Self-Supervised Pretraining for Event-Driven Temporal Graphs via Causal Anonymous Walks},
   author    = {Wang, Zhiwei and Wang, Yiran},
   booktitle = {NeurIPS 2026 Workshop on Foundation Models for Temporal Systems: From Forecasting to World Modeling},
   year      = {2026}
